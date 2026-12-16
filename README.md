@@ -4,6 +4,13 @@
 
 <p align="center"><b>The most unfrilled hosts file editor.</b></p>
 
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%2015%2B-0A0A0C">
+  <img alt="Swift" src="https://img.shields.io/badge/swift-6-F05138">
+  <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-2F7DD1">
+  <img alt="Frills" src="https://img.shields.io/badge/frills-0-3F3FB0">
+</p>
+
 <p align="center"><img src="docs/preview-light-dark.png" alt="Hostly in dark and light appearance, showing /etc/hosts as plain text"></p>
 
 Hostly opens `/etc/hosts`. You edit it. You save it. That's the app.
