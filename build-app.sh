@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "${0:A:h}"
 
-VERSION=0.1.0
+VERSION=1.0.0
 BUILD=$(git rev-list --count HEAD 2>/dev/null || echo 1)
 config=release
 install=0

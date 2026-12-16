@@ -5,6 +5,7 @@
 <p align="center"><b>The most unfrilled hosts file editor.</b></p>
 
 <p align="center">
+  <a href="https://github.com/dazecoop/hostly/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/dazecoop/hostly?label=release&color=3F3FB0"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%2015%2B-0A0A0C">
   <img alt="Swift" src="https://img.shields.io/badge/swift-6-F05138">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-2F7DD1">
@@ -17,6 +18,27 @@ Hostly opens `/etc/hosts`. You edit it. You save it. That's the app.
 
 There are no profiles, groups, toggles, sync, menu bar icon, onboarding or
 subscription. We looked for frills everywhere and found none.
+
+## Install
+
+<a href="https://github.com/dazecoop/hostly/releases/latest">
+  <img src="docs/download-macos.png" alt="Download for macOS" width="236">
+</a>
+
+1. Download `Hostly-1.0.0.dmg` from the
+   [latest release](https://github.com/dazecoop/hostly/releases/latest).
+2. Open it and drag **Hostly** into **Applications**.
+3. Open Hostly.
+
+### First launch
+
+Hostly isn't notarized by Apple, so macOS blocks it the first time and says it
+*could not verify Hostly is free of malware*. That only means Apple hasn't
+checked it. You clear it once:
+
+1. Try to open Hostly. macOS blocks it.
+2. Open **System Settings › Privacy & Security** and scroll to **Security**.
+3. Click **Open Anyway**, then confirm.
 
 ## What it does
 
@@ -50,13 +72,20 @@ To remove the helper, choose **Hostly › Remove Touch ID Helper…**, or run:
 sudo rm /etc/sudoers.d/hostly /Library/PrivilegedHelperTools/local.hostly.write
 ```
 
-## Build
+## Build it yourself
 
-Needs macOS 15 or later and the Xcode Command Line Tools.
+Building needs only Apple's Command Line Tools (no Xcode) and macOS 15 or
+later. An app you build yourself isn't blocked on first launch:
 
 ```sh
-./build-app.sh --install   # builds Hostly.app and copies it to /Applications
+xcode-select --install       # if you don't have them yet
+git clone https://github.com/dazecoop/hostly.git
+cd hostly
+./build-app.sh --install     # builds and copies to /Applications
+open /Applications/Hostly.app
 ```
+
+`./make-dmg.sh` builds the release disk image into `build/`.
 
 The icon comes from `Resources/IconArtwork.png`, fitted to the macOS icon grid
 by `swift Scripts/make-icon.swift`.
